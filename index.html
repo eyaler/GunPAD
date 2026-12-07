@@ -132,8 +132,8 @@
     const ws = '\t '
     let prev_key, changed, skip_put
 
-    const is_mac = navigator.platform.startsWith('Mac') || navigator.platform.startsWith('iP')
-    if (is_mac)
+    const is_apple = navigator.platform.startsWith('Mac') || navigator.platform.startsWith('iP')
+    if (is_apple)
       help.innerHTML = help.innerHTML.replace(/Ctrl(?=.*<kbd>Space<\/kbd>)/g, '⌥ Option').replaceAll('Ctrl', '⌘ Command').replaceAll('Shift', '⇧ Shift')
 
     let en = 'qwertyuiopasdfghjkl;zxcvbnm'
@@ -261,7 +261,7 @@
     }
 
     textarea.addEventListener('click', e => {
-      if (e.ctrlKey != is_mac && e.metaKey == is_mac && !e.shiftKey) {  // Open link under caret or (partially) selected links in new tabs (based on the NEW caret/selection)
+      if (e.ctrlKey != is_apple && e.metaKey == is_apple && !e.shiftKey) {  // Open link under caret or (partially) selected links in new tabs (based on the NEW caret/selection)
         const start = textarea.selectionStart
         const end = textarea.selectionEnd
         textarea.setSelectionRange(start, end, textarea.selectionDirection)  // Force Firefox to remove previous selection and move caret
@@ -289,15 +289,15 @@
 
       if (((quote && start != end ||
            ['Enter', 'Tab'].includes(e.key)) && document.execCommand ||
-           ['Home', 'End'].includes(e.key) && !is_mac ||
+           ['Home', 'End'].includes(e.key) && !is_apple ||
            ['Escape', 'F1'].includes(e.key) && !e.shiftKey
           ) && !e.ctrlKey && !e.metaKey && !is_alt
           || ((is_slash || quote ||
               layout_key == 'j' && e.shiftKey) && document.execCommand ||
               layout_key == 'o' && e.shiftKey ||
               layout_key == 's' && !e.shiftKey
-          ) && e.ctrlKey != is_mac && e.metaKey == is_mac && !is_alt
-          || is_space && e.ctrlKey != is_mac && !e.metaKey && is_alt == is_mac && document.execCommand
+          ) && e.ctrlKey != is_apple && e.metaKey == is_apple && !is_alt
+          || is_space && e.ctrlKey != is_apple && !e.metaKey && is_alt == is_apple && document.execCommand
           ) {
         if ((e.key != 'End' || prev_key == 'End') && e.key != 'Escape' && !quote)
           e.preventDefault()
